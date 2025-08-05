@@ -18,7 +18,21 @@ export default {
 			}
 		},
 		extend: {
+			fontFamily: {
+				display: ["Geist", "sans-serif"],
+				body: ["Inter", "sans-serif"],
+			},
 			colors: {
+				// CASEE Brand Colors
+				dark: "hsl(var(--cs-dark))",
+				slate: "hsl(var(--cs-slate))",
+				teal: "hsl(var(--cs-teal))",
+				gold: "hsl(var(--cs-gold))",
+				goldH: "hsl(var(--cs-gold-h))",
+				text: "hsl(var(--cs-text))",
+				muted: "hsl(var(--cs-muted))",
+
+				// System colors mapped to CASEE
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',

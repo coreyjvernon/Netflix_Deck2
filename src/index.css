@@ -2,95 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+/* CASEE Investment Pitch Deck Design System 
+Dark mode only - Netflix-style aesthetics
 All colors MUST be HSL.
 */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* CASEE Brand Colors */
+    --cs-dark: 206 74% 16%;     /* #0D1B2A - primary background */
+    --cs-slate: 213 49% 17%;    /* #1B263B - secondary background & cards */
+    --cs-teal: 173 58% 64%;     /* #4ECDC4 - accent / hover / AI pulse */
+    --cs-gold: 38 38% 49%;      /* #B6894B - primary CTA */
+    --cs-gold-h: 39 44% 43%;    /* #9E763F - CTA hover */
+    --cs-text: 180 3% 96%;      /* #F5F3F4 - primary text */
+    --cs-muted: 208 14% 73%;    /* #AAB2BD - muted text */
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    /* System Colors mapped to CASEE brand */
+    --background: var(--cs-dark);
+    --foreground: var(--cs-text);
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --card: var(--cs-slate);
+    --card-foreground: var(--cs-text);
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --popover: var(--cs-slate);
+    --popover-foreground: var(--cs-text);
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --primary: var(--cs-gold);
+    --primary-foreground: var(--cs-dark);
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --secondary: var(--cs-slate);
+    --secondary-foreground: var(--cs-text);
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --muted: var(--cs-slate);
+    --muted-foreground: var(--cs-muted);
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --accent: var(--cs-teal);
+    --accent-foreground: var(--cs-dark);
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: var(--cs-text);
 
-    --radius: 0.5rem;
+    --border: var(--cs-slate);
+    --input: var(--cs-slate);
+    --ring: var(--cs-teal);
 
-    --sidebar-background: 0 0% 98%;
+    --radius: 0.75rem;
 
-    --sidebar-foreground: 240 5.3% 26.1%;
+    /* Sidebar colors */
+    --sidebar-background: var(--cs-slate);
+    --sidebar-foreground: var(--cs-text);
+    --sidebar-primary: var(--cs-gold);
+    --sidebar-primary-foreground: var(--cs-dark);
+    --sidebar-accent: var(--cs-teal);
+    --sidebar-accent-foreground: var(--cs-dark);
+    --sidebar-border: var(--cs-slate);
+    --sidebar-ring: var(--cs-teal);
 
-    --sidebar-primary: 240 5.9% 10%;
+    /* Custom gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--cs-dark)) 0%, hsl(var(--cs-slate)) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(var(--cs-slate) / 0.8), hsl(var(--cs-dark) / 0.9));
+    --gradient-gold: linear-gradient(135deg, hsl(var(--cs-gold)), hsl(var(--cs-gold-h)));
+    --gradient-teal-glow: radial-gradient(circle, hsl(var(--cs-teal) / 0.3), transparent);
 
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Animation durations */
+    --transition-fast: 0.2s;
+    --transition-normal: 0.3s;
+    --transition-slow: 0.5s;
   }
 }
 
@@ -100,6 +78,86 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-body;
+    /* Force dark mode */
+    @apply dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Netflix-style scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--cs-dark));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--cs-slate));
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--cs-teal));
+  }
+}
+
+@layer utilities {
+  /* Custom utility classes */
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-teal {
+    box-shadow: 0 0 20px hsl(var(--cs-teal) / 0.3);
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 20px hsl(var(--cs-gold) / 0.3);
+  }
+
+  .font-display {
+    font-family: "Geist", sans-serif;
+  }
+
+  .font-body {
+    font-family: "Inter", sans-serif;
+  }
+
+  /* Netflix-style hover effects */
+  .card-hover {
+    transition: transform var(--transition-normal) ease-out;
+  }
+
+  .card-hover:hover {
+    transform: scale(1.05);
+    z-index: 10;
+  }
+
+  /* Video overlay gradients */
+  .video-overlay {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--cs-dark) / 0.8) 0%,
+      hsl(var(--cs-dark) / 0.4) 50%,
+      hsl(var(--cs-dark) / 0.8) 100%
+    );
+  }
+
+  /* Hide scrollbar utility */
+  .scrollbar-hide {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
   }
 }
