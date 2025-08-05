@@ -79,8 +79,6 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground font-body;
-    /* Force dark mode */
-    @apply dark;
   }
 
   html {
